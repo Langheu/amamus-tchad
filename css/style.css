@@ -3,26 +3,38 @@
    Palette chaleureuse & adoucie (Santé) + Système d'animations riches
    ============================================================ */
 :root {
-    /* 3 couleurs principales */
-    --ivory: #FAF6F0;
-    --surface: #F2EAE0;
+    /* Identité visuelle AMAMUS-TCHAD (Cahier des charges) */
+    --medical-blue: #1565C0;        /* Bleu médical principal : confiance & sérieux */
+    --medical-blue-deep: #0D47A1;   /* Bleu profond */
+    --medical-blue-soft: rgba(21, 101, 192, 0.12);
+
+    --rescue-red: #D32F2F;          /* Rouge secours & urgence (utilisé avec modération) */
+    --rescue-red-soft: rgba(211, 47, 47, 0.12);
+
+    --health-green: #2E7D32;        /* Vert santé & prévention */
+    --health-green-soft: rgba(46, 125, 50, 0.12);
+
+    /* Anciennes variables mappées pour harmonie */
+    --sage: var(--medical-blue);
+    --sage-deep: var(--medical-blue-deep);
+    --sage-soft: var(--medical-blue-soft);
+
+    --terracotta: var(--rescue-red);
+    --terracotta-soft: #EF5350;
+    --terracotta-tint: var(--rescue-red-soft);
+
+    /* Fonds & Surfaces */
+    --ivory: #F8FAFC;
+    --surface: #EEF2F6;
     --card-bg: #FFFFFF;
 
-    --sage: #4F7A68;
-    --sage-deep: #3C6152;
-    --sage-soft: rgba(79, 122, 104, .13);
-
-    --terracotta: #C87D65;
-    --terracotta-soft: #DF9A84;
-    --terracotta-tint: rgba(200, 125, 101, .14);
-
-    /* Neutres chauds pour la lisibilité */
-    --ink: #23302E;
-    --muted: #5E6E6A;
+    /* Neutres & Typographie */
+    --ink: #1E293B;
+    --muted: #64748B;
     --white: #FFFFFF;
-    --line: rgba(35, 48, 46, .11);
-    --shadow: 0 18px 42px -24px rgba(35, 48, 46, .18);
-    --radius: 20px;
+    --line: rgba(30, 41, 59, 0.10);
+    --shadow: 0 16px 36px -20px rgba(15, 23, 42, 0.16);
+    --radius: 16px;
     --ease: cubic-bezier(.22, .61, .36, 1);
     --ease-out: cubic-bezier(.16, 1, .3, 1);
     --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
@@ -89,7 +101,7 @@ body.page-leaving {
     right: 0;
     height: 3.5px;
     z-index: 220;
-    background: linear-gradient(90deg, var(--sage), var(--terracotta), #1E88E5);
+    background: linear-gradient(90deg, var(--medical-blue), var(--health-green), var(--rescue-red));
     transform-origin: 0 50%;
     transform: scaleX(0);
     pointer-events: none;
@@ -2767,4 +2779,178 @@ footer {
         transform: none;
         filter: none;
     }
+}
+
+/* ============================================================
+   STYLES ADDITIONNELS CAHIER DES CHARGES (SÉCURITÉ & MODULES)
+   ============================================================ */
+
+/* Alerte institutionnelle de sécurité fonctionnelle */
+.emergency-notice {
+    background: #FFF3CD;
+    border-left: 4px solid #FFC107;
+    color: #856404;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.emergency-notice.danger {
+    background: #FEE2E2;
+    border-left-color: var(--rescue-red);
+    color: #991B1B;
+}
+.emergency-notice svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+}
+
+/* Onglets de formulaires */
+.form-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 12px;
+}
+.form-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+.form-tab-btn:hover {
+    color: var(--medical-blue);
+    background: var(--medical-blue-soft);
+}
+.form-tab-btn.active {
+    color: var(--white);
+    background: var(--medical-blue);
+}
+
+/* Grilles & Fiches Projets */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -15px rgba(21, 101, 192, 0.18);
+}
+.project-badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.badge-ongoing {
+    background: rgba(33, 150, 243, 0.15);
+    color: #1976D2;
+}
+.badge-completed {
+    background: rgba(46, 125, 50, 0.15);
+    color: #2E7D32;
+}
+.badge-funding {
+    background: rgba(239, 108, 0, 0.15);
+    color: #E65100;
+}
+.project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+}
+.project-meta-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Bibliothèque de Ressources */
+.resources-filter {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.filter-btn {
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s var(--ease);
+}
+.filter-btn.active, .filter-btn:hover {
+    background: var(--medical-blue);
+    color: var(--white);
+    border-color: var(--medical-blue);
+}
+.resource-item {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.2s var(--ease);
+}
+.resource-item:hover {
+    border-color: var(--medical-blue);
+    box-shadow: var(--shadow);
+}
+.resource-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--medical-blue-soft);
+    color: var(--medical-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Partenaires */
+.partner-category {
+    margin-bottom: 40px;
+}
+.partner-category h3 {
+    margin-bottom: 16px;
+    color: var(--medical-blue-deep);
 }
