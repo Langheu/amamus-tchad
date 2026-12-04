@@ -830,13 +830,14 @@ body:has(.hero) header:not(.scrolled) .logo-text small {
 }
 
 .btn-outline {
-    border: 1px solid var(--line);
-    color: var(--ink);
-    background: transparent;
+    border: 1.5px solid rgba(21, 101, 192, .45);
+    color: var(--medical-blue);
+    background: rgba(21, 101, 192, .05);
 }
 
 .btn-outline:hover {
-    background: var(--surface);
+    background: rgba(21, 101, 192, .12);
+    border-color: var(--medical-blue);
     transform: translateY(-2px);
 }
 
