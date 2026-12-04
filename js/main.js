@@ -234,8 +234,6 @@
     function enrichAutoReveals() {
         const autoSelectors = [
             '.list-check li',
-            '.info-item',
-            '#contactForm .field',
             '.legal h3',
             '.legal p',
             '.legal ul',
@@ -247,7 +245,7 @@
     }
 
     function assignStaggerDelays() {
-        const groups = document.querySelectorAll('.cards, .principles-grid, .news-grid, .advice-grid, .stats-grid, .org-grid, .partners-grid, .list-check, .contact-info, #contactForm, .foot-grid');
+        const groups = document.querySelectorAll('.cards, .principles-grid, .news-grid, .advice-grid, .stats-grid, .org-grid, .partners-grid, .list-check, .foot-grid');
         groups.forEach(group => {
             const children = group.querySelectorAll(':scope > .reveal, :scope > .news');
             children.forEach((child, idx) => {
@@ -291,18 +289,6 @@
             });
         }
     });
-
-    /* --------------------------------------------------------
-       CONTACT : soumission du formulaire (démo)
-       -------------------------------------------------------- */
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', e => {
-            e.preventDefault();
-            alert('Merci, votre message a bien été transmis à AMAMUS-TCHAD (démo).');
-            contactForm.reset();
-        });
-    }
 
     /* --------------------------------------------------------
        INITIALISATION
