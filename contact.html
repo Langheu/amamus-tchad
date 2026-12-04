@@ -338,6 +338,7 @@
                                             <option value="fondation">Fondation / Bailleur de fonds</option>
                                             <option value="entreprise">Entreprise / Programme RSE</option>
                                             <option value="etablissement">Établissement partenaire</option>
+                                            <option value="diaspora">Particulier / Diaspora / Personne de bonne volonté</option>
                                             <option value="autre">Autre</option>
                                         </select>
                                     </div>
@@ -352,6 +353,7 @@
                                         <label for="part-collab">Type de collaboration *</label>
                                         <select id="part-collab" name="type_collaboration" required>
                                             <option value="">Sélectionnez...</option>
+                                            <option value="don">Faire un don / Soutenir une action</option>
                                             <option value="financement">Financement / Subvention de projet</option>
                                             <option value="technique">Appui technique &amp; expertise médicale</option>
                                             <option value="materiel">Don de matériel médical / trousses d'urgence</option>
@@ -641,10 +643,15 @@
 
             const urlParams = new URLSearchParams(window.location.search);
             const initialTab = urlParams.get('tab');
+            const initialCollab = urlParams.get('collab');
             if (initialTab && forms[initialTab]) {
                 switchTab(initialTab, false);
             } else {
                 switchTab('ecole', false);
+            }
+            if (initialCollab) {
+                const collabSelect = document.getElementById('part-collab');
+                if (collabSelect) collabSelect.value = initialCollab;
             }
 
             Object.values(forms).forEach(f => {
