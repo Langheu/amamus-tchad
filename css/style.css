@@ -395,11 +395,12 @@ nav ul.has-indicator a.is-highlighted {
     border-radius: 50%;
     background: rgba(250, 246, 240, .18);
     border: 1px solid var(--line);
+    color: var(--ink);
     cursor: pointer;
     z-index: 130;
     align-items: center;
     justify-content: center;
-    transition: background .3s var(--ease), transform .35s var(--ease-spring);
+    transition: background .3s var(--ease), transform .35s var(--ease-spring), color .3s;
 }
 
 .burger:hover {
@@ -2693,6 +2694,7 @@ footer {
     nav ul.open li:nth-of-type(5) { transition-delay: .28s; }
     nav ul.open li:nth-of-type(6) { transition-delay: .33s; }
     nav ul.open li:nth-of-type(7) { transition-delay: .38s; }
+    nav ul.open li:nth-of-type(8) { transition-delay: .43s; }
 
     nav a {
         font-size: 1.25rem;
