@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AMAMUS-TCHAD — Ressources Sanitaires &amp; Pédagogiques</title>
     <meta name="description"
-        content="Bibliothèque de ressources, fiches de prévention, gestes de premiers secours et guides santé scolaire validés par AMAMUS-TCHAD.">
+        content="Bibliothèque de ressources, fiches de prévention, gestes de premiers secours, santé environnementale et guides santé scolaire validés par AMAMUS-TCHAD.">
     <link rel="icon" type="image/png" href="images/logo-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,80 +49,142 @@
                 <div class="container">
                     <span class="eyebrow">Éducation &amp; Prévention</span>
                     <h1>Bibliothèque de ressources sanitaires.</h1>
-                    <p>Des fiches pratiques, guides de premiers secours et supports éducatifs validés par notre collège médical pour les élèves, enseignants et parents.</p>
+                    <p>Fiches réflexes de premiers secours, guides d'hygiène scolaire, santé des filles, santé mentale et documents institutionnels relus par notre collège médical pour les élèves, enseignants et parents.</p>
+                    <div class="page-hero-actions">
+                        <a href="contact.html?tab=ecole" class="btn btn-primary">Demander un kit pour votre école</a>
+                        <a href="contact.html?tab=partenariat&amp;collab=don" class="btn btn-donate">Faire un don</a>
+                    </div>
                 </div>
             </div>
 
             <section class="block">
                 <div class="container">
-                    <div class="emergency-notice">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+
+                    <!-- Avertissement médical -->
+                    <div class="emergency-notice reveal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                         <div>
-                            <strong>Validation médicale institutionnelle :</strong> Les supports ci-dessous sont conçus à titre préventif et éducatif. Ils ne remplacent en aucun cas un avis médical ou une prise en charge d'urgence par des services hospitaliers agréés.
+                            <strong>Validation médicale institutionnelle :</strong> Les supports présentés ci-dessous sont conçus à titre éducatif et préventif. Ils ne se substituent en aucun cas à une consultation médicale ni à la prise en charge d'urgence par des structures hospitalières agréées.
                         </div>
                     </div>
 
-                    <div style="display:flex;flex-direction:column;gap:16px;">
-                        <!-- Ressource 1 -->
-                        <div class="resource-item reveal">
-                            <div style="display:flex;align-items:center;gap:16px;">
-                                <div class="resource-icon">📄</div>
-                                <div>
-                                    <h4 style="margin-bottom:4px;">Guide pratique : Les gestes qui sauvent en cour de récréation</h4>
-                                    <p style="font-size:0.88rem;color:var(--muted);margin:0;">Fiche réflexe pour enseignants : étouffement, perte de connaissance, brûlures, traumatismes légers.</p>
-                                </div>
-                            </div>
-                            <span class="btn btn-outline" style="font-size:0.85rem;padding:8px 14px;">PDF · 1.2 Mo</span>
+                    <!-- Barre de filtrage et recherche -->
+                    <div class="resources-toolbar reveal">
+                        <div class="resources-filter" role="tablist" aria-label="Filtrer les ressources par thème">
+                            <button type="button" class="filter-btn active" data-theme="all">Toutes (6)</button>
+                            <button type="button" class="filter-btn" data-theme="secours">Premiers secours</button>
+                            <button type="button" class="filter-btn" data-theme="hygiene">Hygiène &amp; Environnement</button>
+                            <button type="button" class="filter-btn" data-theme="filles">Santé mentale &amp; Filles</button>
+                            <button type="button" class="filter-btn" data-theme="institution">Institutionnel</button>
                         </div>
+                        <div class="resources-search">
+                            <input type="search" id="resourceSearch" placeholder="Rechercher une fiche ou un thème..." aria-label="Rechercher dans les ressources">
+                        </div>
+                    </div>
+
+                    <!-- Grille structurée 2 colonnes -->
+                    <div class="resources-grid" id="resourcesGrid">
+                        <!-- Ressource 1 -->
+                        <article class="resource-card reveal" data-theme="secours">
+                            <div class="resource-card-top">
+                                <div class="resource-icon" aria-hidden="true">🩺</div>
+                                <span class="resource-badge">Premiers secours</span>
+                            </div>
+                            <h3>Guide pratique : Les gestes qui sauvent en milieu scolaire</h3>
+                            <p>Fiche réflexe destinée aux enseignants et élèves délégués : étouffement, perte de connaissance, plaies, brûlures, malaise et alerte rapide.</p>
+                            <div class="resource-card-foot">
+                                <span class="resource-meta">Fiche PDF · 1.2 Mo · Révisé nov. 2026</span>
+                                <a href="contact.html?tab=ecole" class="btn btn-outline" style="padding:8px 14px;font-size:0.82rem;">Demander la fiche</a>
+                            </div>
+                        </article>
 
                         <!-- Ressource 2 -->
-                        <div class="resource-item reveal">
-                            <div style="display:flex;align-items:center;gap:16px;">
-                                <div class="resource-icon">💧</div>
-                                <div>
-                                    <h4 style="margin-bottom:4px;">Affiche Hygiène &amp; Lavage des mains au savon</h4>
-                                    <p style="font-size:0.88rem;color:var(--muted);margin:0;">Support visuel pédagogique pour les écoles primaires et collèges contre les maladies hydriques.</p>
-                                </div>
+                        <article class="resource-card reveal" data-theme="hygiene">
+                            <div class="resource-card-top">
+                                <div class="resource-icon" aria-hidden="true">💧</div>
+                                <span class="resource-badge">Hygiène &amp; Eau</span>
                             </div>
-                            <span class="btn btn-outline" style="font-size:0.85rem;padding:8px 14px;">Affiche · 850 Ko</span>
-                        </div>
+                            <h3>Affiche pédagogique : Lavage des mains &amp; Eau potable</h3>
+                            <p>Support visuel illustré pour les salles de classe et points d'eau afin de prévenir les maladies hydriques et infectieuses à l'école.</p>
+                            <div class="resource-card-foot">
+                                <span class="resource-meta">Affiche A3 · 850 Ko · Public primaire/collège</span>
+                                <a href="contact.html?tab=ecole" class="btn btn-outline" style="padding:8px 14px;font-size:0.82rem;">Demander l'affiche</a>
+                            </div>
+                        </article>
 
                         <!-- Ressource 3 -->
-                        <div class="resource-item reveal">
-                            <div style="display:flex;align-items:center;gap:16px;">
-                                <div class="resource-icon">🌸</div>
-                                <div>
-                                    <h4 style="margin-bottom:4px;">Livret Santé &amp; Hygiène Menstruelle pour les adolescentes</h4>
-                                    <p style="font-size:0.88rem;color:var(--muted);margin:0;">Guide d'accompagnement bienveillant pour briser les tabous et favoriser la scolarisation des filles.</p>
-                                </div>
+                        <article class="resource-card reveal" data-theme="filles">
+                            <div class="resource-card-top">
+                                <div class="resource-icon" aria-hidden="true">🌸</div>
+                                <span class="resource-badge">Clubs des filles</span>
                             </div>
-                            <span class="btn btn-outline" style="font-size:0.85rem;padding:8px 14px;">PDF · 2.4 Mo</span>
-                        </div>
+                            <h3>Livret Santé, Puberté &amp; Hygiène Menstruelle</h3>
+                            <p>Guide d'accompagnement bienveillant à destination des adolescentes et des animatrices de clubs pour préserver la dignité et la scolarisation des filles.</p>
+                            <div class="resource-card-foot">
+                                <span class="resource-meta">Livret PDF · 2.4 Mo · Collèges &amp; Lycées</span>
+                                <a href="contact.html?tab=ecole" class="btn btn-outline" style="padding:8px 14px;font-size:0.82rem;">Demander le livret</a>
+                            </div>
+                        </article>
 
                         <!-- Ressource 4 -->
-                        <div class="resource-item reveal">
-                            <div style="display:flex;align-items:center;gap:16px;">
-                                <div class="resource-icon">🧠</div>
-                                <div>
-                                    <h4 style="margin-bottom:4px;">Repérer la détresse psychologique et le harcèlement scolaire</h4>
-                                    <p style="font-size:0.88rem;color:var(--muted);margin:0;">Fiche de repérage précoce des signaux faibles destinée au corps enseignant et aux surveillants généraux.</p>
-                                </div>
+                        <article class="resource-card reveal" data-theme="filles">
+                            <div class="resource-card-top">
+                                <div class="resource-icon" aria-hidden="true">🧠</div>
+                                <span class="resource-badge">Santé mentale</span>
                             </div>
-                            <span class="btn btn-outline" style="font-size:0.85rem;padding:8px 14px;">Guide · 980 Ko</span>
-                        </div>
+                            <h3>Repérer la détresse psychosociale et le harcèlement</h3>
+                            <p>Outil pratique pour le corps enseignant afin d'identifier les signes faibles de mal-être, violences ou discriminations et orienter avec bienveillance.</p>
+                            <div class="resource-card-foot">
+                                <span class="resource-meta">Guide PDF · 980 Ko · Équipes éducatives</span>
+                                <a href="contact.html?tab=ecole" class="btn btn-outline" style="padding:8px 14px;font-size:0.82rem;">Demander le guide</a>
+                            </div>
+                        </article>
 
                         <!-- Ressource 5 -->
-                        <div class="resource-item reveal">
-                            <div style="display:flex;align-items:center;gap:16px;">
-                                <div class="resource-icon">📑</div>
-                                <div>
-                                    <h4 style="margin-bottom:4px;">Dossier de Présentation Institutionnelle AMAMUS-TCHAD (Version 2026)</h4>
-                                    <p style="font-size:0.88rem;color:var(--muted);margin:0;">Mandat, gouvernance, domaines d'intervention, chiffres clés et cadre de collaboration pour bailleurs.</p>
-                                </div>
+                        <article class="resource-card reveal" data-theme="hygiene">
+                            <div class="resource-card-top">
+                                <div class="resource-icon" aria-hidden="true">🌱</div>
+                                <span class="resource-badge">Écoles saines</span>
                             </div>
-                            <span class="btn btn-primary" style="font-size:0.85rem;padding:8px 14px;">Télécharger</span>
+                            <h3>Kit Éducation Environnementale &amp; Gestion des Déchets</h3>
+                            <p>Activités pour les clubs de santé scolaire : tri des déchets dans la cour, entretien des latrines, végétalisation et assainissement durable.</p>
+                            <div class="resource-card-foot">
+                                <span class="resource-meta">Cahier d'activités · 1.5 Mo · Clubs de santé</span>
+                                <a href="contact.html?tab=ecole" class="btn btn-outline" style="padding:8px 14px;font-size:0.82rem;">Demander le kit</a>
+                            </div>
+                        </article>
+
+                        <!-- Ressource 6 -->
+                        <article class="resource-card reveal" data-theme="institution">
+                            <div class="resource-card-top">
+                                <div class="resource-icon" aria-hidden="true">📑</div>
+                                <span class="resource-badge">Document officiel</span>
+                            </div>
+                            <h3>Dossier de Présentation Institutionnelle AMAMUS-TCHAD</h3>
+                            <p>Mandat, gouvernance, détail des 5 axes d'intervention, projets en recherche de financement et cadre de collaboration pour bailleurs et autorités.</p>
+                            <div class="resource-card-foot">
+                                <span class="resource-meta">Dossier PDF · Version 2026</span>
+                                <a href="contact.html?tab=partenariat" class="btn btn-primary" style="padding:8px 14px;font-size:0.82rem;">Recevoir le dossier</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div id="resourcesEmpty" style="display:none;text-align:center;padding:36px;color:var(--muted);">
+                        Aucune ressource ne correspond à votre recherche. Essayez un autre mot-clé ou réinitialisez les filtres.
+                    </div>
+
+                    <!-- Bannière CTA finale -->
+                    <div class="cta-banner reveal">
+                        <div>
+                            <h3>Aidez-nous à imprimer et diffuser ces supports dans les écoles</h3>
+                            <p>Votre don finance l'impression de guides de premiers secours, d'affiches d'hygiène et de livrets éducatifs distribués gratuitement aux élèves et enseignants.</p>
+                        </div>
+                        <div class="cta-banner-actions">
+                            <a href="contact.html?tab=partenariat&amp;collab=don" class="btn btn-donate">Faire un don</a>
+                            <a href="contact.html?tab=ecole" class="btn btn-white">Équiper un établissement</a>
                         </div>
                     </div>
+
                 </div>
             </section>
         </section>
@@ -138,7 +200,7 @@
                     </a>
                     <p>Informer • Prévenir • Intervenir • Accompagner — Association de professionnels de santé pour le milieu scolaire au Tchad.</p>
                     <div class="social-links" aria-label="Réseaux sociaux AMAMUS-TCHAD">
-                        <a class="social-btn whatsapp" href="https://wa.me/23500000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <a class="social-btn whatsapp" href="https://wa.me/23560789192" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.52 0 .2 5.32.2 11.86c0 2.09.55 4.13 1.59 5.93L0 24l6.38-1.67a11.84 11.84 0 0 0 5.68 1.45h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.41-8.44ZM12.07 21.78h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.79.99 1.01-3.69-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.91-9.82 9.91Zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
                             <span>WhatsApp</span>
                         </a>
@@ -171,6 +233,45 @@
         </div>
     </footer>
 
+    <script>
+        (function() {
+            const filterBtns = document.querySelectorAll('.resources-filter .filter-btn');
+            const searchInput = document.getElementById('resourceSearch');
+            const cards = Array.from(document.querySelectorAll('.resource-card'));
+            const emptyMsg = document.getElementById('resourcesEmpty');
+            let activeTheme = 'all';
+
+            function applyFilters() {
+                const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+                let visibleCount = 0;
+
+                cards.forEach(card => {
+                    const theme = card.getAttribute('data-theme') || '';
+                    const text = card.textContent.toLowerCase();
+                    const matchTheme = (activeTheme === 'all' || theme === activeTheme);
+                    const matchText = (!q || text.includes(q));
+                    const show = matchTheme && matchText;
+                    card.style.display = show ? 'flex' : 'none';
+                    if (show) visibleCount++;
+                });
+
+                if (emptyMsg) emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeTheme = btn.getAttribute('data-theme') || 'all';
+                    applyFilters();
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', applyFilters);
+            }
+        })();
+    </script>
 </body>
 
 </html>
