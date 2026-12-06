@@ -3711,3 +3711,41 @@ footer {
         flex: 1 1 100%;
     }
 }
+
+/* Version compacte & épurée du bandeau d'information sécurité (Contact) */
+.emergency-notice.compact {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    margin-bottom: 28px;
+    border-radius: 10px;
+}
+.contact-simple-list {
+    display: grid;
+    gap: 16px;
+}
+.contact-simple-item {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+.contact-simple-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.contact-simple-item small {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--medical-blue);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.contact-simple-item strong,
+.contact-simple-item a {
+    font-size: 0.96rem;
+    color: var(--ink);
+    font-weight: 600;
+}
+.contact-simple-item a:hover {
+    color: var(--medical-blue);
+}
